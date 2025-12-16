@@ -635,7 +635,7 @@ pip install -e .  # Install in editable mode
 For issues, questions, or suggestions:
 
 - **Issues**: [GitHub Issues](https://github.com/yourusername/aegisscan/issues)
-- **Email**: support@aegisscan.dev
+- **Email**: adpandeyindia1@gmail.com
 - **Documentation**: See [PRD.md](PRD.md) and [DevelopmentWalkthrough.md](DevelopmentWalkthrough.md)
 
 ---
