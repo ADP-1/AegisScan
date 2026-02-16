@@ -35,7 +35,7 @@ def main():
     if len(sys.argv) > 1:
         # Non-interactive mode: show banner once
         print_banner()
-        parser = argparse.ArgumentParser(description='AegisScan Web Security Analyzer')
+        parser = argparse.ArgumentParser(description='AccuScan Web Security Analyzer')
         parser.add_argument('--version', action='version', version='%(prog)s 0.1.0')
         parser.add_argument('-u', '--url', required=True, help='Target URL to scan')
         parser.add_argument('--depth', type=int, default=3, help='Scan depth (1-5)')
@@ -77,7 +77,7 @@ def main():
         # Generate report
         if results:
             report_format = args.format or "txt"
-            output_file = args.output or f"aegisscan_report_{int(time.time())}.{report_format}"
+            output_file = args.output or f"accuscan_report_{int(time.time())}.{report_format}"
             
             report_gen = ReportGenerator(results, args.url)
             report_gen.generate_report(output_file, report_format)
@@ -116,8 +116,8 @@ def process_choice(choice):
         invalid_choice()
 
 def print_main_menu():
-    print("""\nAegisScan Interactive Mode
-1. About AegisScan
+    print("""\nAccuScan Interactive Mode
+1. About AccuScan
 2. Set Target for Scanning
 3. Exit""")
 
@@ -506,24 +506,24 @@ def run_scan(choice, target):
         input("\nPress Enter to return to menu...")
 
 def exit_program():
-    print("\n\nExiting AegisScan...")
+    print("\n\nExiting AccuScan...")
     sys.exit(0)
 
 def print_banner():
     print(r"""
- █████╗ ███████╗ ██████╗ ██╗███████╗███████╗ ██████╗ █████╗ ███╗   ██╗
-██╔══██╗██╔════╝██╔════╝ ██║██╔════╝██╔════╝██╔════╝██╔══██╗████╗  ██║
-███████║█████╗  ██║  ███╗██║███████╗███████╗██║     ███████║██╔██╗ ██║
-██╔══██║██╔══╝  ██║   ██║██║╚════██║╚════██║██║     ██╔══██║██║╚██╗██║
-██║  ██║███████╗╚██████╔╝██║███████║███████║╚██████╗██║  ██║██║ ╚████║
-╚═╝  ╚═╝╚══════╝ ╚═════╝ ╚═╝╚══════╝╚══════╝ ╚═════╝╚═╝  ╚═╝╚═╝  ╚═══╝
--------------------By Aditya Pandey & Masood Aslam--------------------
+ █████╗  ██████╗ ██████╗██╗   ██╗███████╗ ██████╗ █████╗ ███╗   ██╗
+██╔══██╗██╔════╝██╔════╝██║   ██║██╔════╝██╔════╝██╔══██╗████╗  ██║
+███████║██║     ██║     ██║   ██║███████╗██║     ███████║██╔██╗ ██║
+██╔══██║██║     ██║     ██║   ██║╚════██║██║     ██╔══██║██║╚██╗██║
+██║  ██║╚██████╗╚██████╗████████║███████║╚██████╗██║  ██║██║ ╚████║
+╚═╝  ╚═╝ ╚═════╝ ╚═════╝ ╚══════╝╚══════╝ ╚═════╝╚═╝  ╚═╝╚═╝  ╚═══╝
+-------------------By Mohammad Asim & Mehal--------------------
                                                                       
     """)
-    print("AegisScan - Web Application Security Analyzer v0.1.0\n")
+    print("AccuScan - Web Application Security Analyzer v0.1.0\n")
 
 def show_about():
-    print("""AegisScan v0.1.0
+    print("""AccuScan v0.1.0
 A CLI-based web application security analyzer
 Designed for detecting SQLi, XSS, and CSRF vulnerabilities
 Developed by Aditya Pandey & Masood Aslam""")
